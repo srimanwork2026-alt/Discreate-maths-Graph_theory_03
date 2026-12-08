@@ -1,0 +1,1033 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>GATE MASTERY | Graph Theory — Lesson 03</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap');
+
+:root{
+ --bg:#101827;--gold:#d9b574;--gold2:#f0d9a8;
+ --paper:#fffaf1;--ink:#292e38;--blue:#263f61;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#fff;font-family:'DM Sans',sans-serif;overflow-x:hidden}
+button,input{font:inherit}
+button{cursor:pointer}
+
+.topbar{
+ height:76px;padding:0 5%;display:flex;align-items:center;
+ justify-content:space-between;gap:15px;background:#0b1220;
+ border-bottom:1px solid #344258;position:sticky;top:0;z-index:30;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-icon{
+ width:40px;height:40px;border:1px solid var(--gold);
+ display:grid;place-items:center;color:var(--gold);font-size:22px;
+ border-radius:12px;transform:rotate(-5deg);
+}
+.brand-name{font-size:17px;font-weight:800;letter-spacing:2px}
+.brand-name small{display:block;font-size:9px;color:#aab6c7;letter-spacing:3px;margin-top:3px}
+.top-actions{display:flex;gap:8px;align-items:center}
+.btn{
+ border:1px solid #52637a;background:#1b2a40;color:#fff;
+ border-radius:9px;padding:10px 14px;transition:.25s;
+}
+.btn:hover{background:#344b69;transform:translateY(-2px)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#172236;font-weight:800}
+.btn.icon{width:40px;height:40px;padding:0;font-size:17px}
+
+.progress-area{height:3px;background:#293950}
+.progress-bar{height:3px;background:var(--gold);width:0;transition:width .4s}
+
+.hero-strip{
+ max-width:1150px;margin:23px auto 0;padding:0 20px;
+ display:flex;justify-content:space-between;align-items:center;
+ color:#aab7c8;font-size:12px;letter-spacing:1px;text-transform:uppercase;
+}
+.hero-strip strong{color:var(--gold)}
+
+.reading-toolbar{
+ position:sticky;top:76px;z-index:20;
+ display:flex;justify-content:center;align-items:center;gap:7px;
+ padding:12px;background:#121e30ef;backdrop-filter:blur(15px);
+ border-bottom:1px solid #2c3b50;flex-wrap:wrap;
+}
+.reading-toolbar .btn{padding:8px 12px;font-size:13px}
+.page-count{font-size:13px;color:#c4ccda}
+.page-count input{
+ width:46px;background:#0b1525;color:white;border:1px solid #53647b;
+ padding:7px;border-radius:6px;text-align:center;
+}
+
+.book-stage{padding:20px 20px 45px;perspective:2400px}
+.book{
+ width:min(1180px,100%);margin:auto;display:grid;
+ grid-template-columns:1fr 1fr;position:relative;
+ filter:drop-shadow(0 25px 40px #0008);transform-style:preserve-3d;
+}
+.book:after{
+ content:"";position:absolute;left:50%;top:0;bottom:0;width:18px;
+ transform:translateX(-50%);z-index:5;pointer-events:none;
+ background:linear-gradient(90deg,#0005,#fff3 40%,#0004 70%,#fff2);
+}
+.page{
+ min-width:0;min-height:735px;height:min(78vh,850px);
+ position:relative;padding:60px clamp(28px,5vw,65px) 72px;
+ background:var(--paper);color:var(--ink);
+ font-family:'Playfair Display',Georgia,serif;
+ font-size:17px;line-height:1.85;overflow-y:auto;
+ scrollbar-width:thin;scrollbar-color:#d5c6aa transparent;
+}
+.page.left{border-radius:12px 0 0 12px;border-right:1px solid #ddd1bc}
+.page.right{border-radius:0 12px 12px 0}
+.page h1{font-size:clamp(28px,3vw,39px);line-height:1.2;color:#1e3552;margin-top:0}
+.page h2{font-size:26px;color:#1e3552;border-bottom:1px solid #d8bd8b;padding-bottom:12px}
+.page h3{font-size:20px;color:#31516f;margin-top:26px}
+.page p{margin:14px 0}
+.page li{margin:9px 0}
+.page-number{
+ position:absolute;bottom:23px;left:0;width:100%;text-align:center;
+ font:12px 'DM Sans',sans-serif;color:#a39a89;letter-spacing:2px;
+}
+.page-number:before{content:"—  "}
+.page-number:after{content:"  —"}
+
+.cover{
+ min-height:590px;height:100%;border:1px solid #cba96b;
+ outline:5px solid #263d5a;outline-offset:-12px;
+ background:radial-gradient(ellipse at 50% 42%,#385477 0%,transparent 62%),
+ linear-gradient(145deg,#111e32,#243e5d 60%,#132238);
+ display:flex;flex-direction:column;align-items:center;
+ justify-content:center;text-align:center;padding:35px;color:white;
+ position:relative;overflow:hidden;
+}
+.cover:before,.cover:after{
+ content:"";position:absolute;width:280px;height:280px;
+ border:1px solid #d9b57435;border-radius:50%;
+}
+.cover:before{top:-140px;left:-140px}
+.cover:after{bottom:-140px;right:-140px}
+.cover-emblem{
+ width:82px;height:82px;border:1px solid var(--gold);
+ border-radius:50%;display:grid;place-items:center;
+ color:var(--gold);font-size:35px;margin-bottom:30px;
+ box-shadow:0 0 30px #d9b57424;
+}
+.cover-kicker{font:11px 'DM Sans',sans-serif;letter-spacing:5px;color:var(--gold2)}
+.cover h1{font-size:clamp(35px,5vw,57px);letter-spacing:5px;color:#f2d7a0;margin:23px 0}
+.cover h2{border:0;color:#fff;font-size:24px;letter-spacing:2px}
+.cover p{font:14px 'DM Sans',sans-serif;color:#d5ddeb;max-width:380px}
+.cover-bottom{position:absolute;bottom:42px;font:10px 'DM Sans',sans-serif;letter-spacing:3px;color:#d9bd86}
+
+.section-label{
+ display:inline-flex;align-items:center;gap:8px;
+ font:700 10px 'DM Sans',sans-serif;letter-spacing:2px;
+ color:#9a7136;text-transform:uppercase;margin-bottom:16px;
+}
+.section-label:before{content:"";width:22px;height:1px;background:#b18b50}
+.callout{
+ background:#f2eee5;border-left:4px solid #c7a05b;
+ padding:16px 19px;margin:21px 0;border-radius:0 8px 8px 0;
+}
+.formula{
+ background:linear-gradient(135deg,#edf1f5,#e4eaf0);
+ color:#203b5c;border:1px solid #dce3e9;
+ border-radius:9px;padding:18px;text-align:center;
+ font-size:22px;font-weight:700;margin:20px 0;
+ overflow-wrap:anywhere;
+}
+.example{
+ border:1px solid #ded4c3;border-radius:10px;padding:19px;margin:20px 0;
+ background:#fffdf8;
+}
+.example-title{font:800 11px 'DM Sans',sans-serif;color:#a77b38;letter-spacing:2px;text-transform:uppercase}
+.diagram{
+ background:#f3f0e9;border-radius:10px;padding:18px;
+ margin:20px 0;text-align:center;border:1px solid #e6dfd1;
+}
+.diagram svg{max-width:100%;height:auto}
+.diagram-caption{font:12px 'DM Sans',sans-serif;color:#81796c;margin-top:8px}
+
+table{border-collapse:collapse;width:100%;margin:18px 0;font:14px 'DM Sans',sans-serif}
+th,td{border:1px solid #ded6c8;padding:11px;text-align:center}
+th{background:#e9e5dc;color:#263d5a}
+
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;padding:10px 8px 10px 45px;position:relative}
+.steps li:before{
+ content:counter(s);position:absolute;left:0;top:8px;
+ width:28px;height:28px;border-radius:9px;
+ background:#243e5d;color:#fff;display:grid;place-items:center;
+ font:700 13px 'DM Sans',sans-serif;
+}
+.question{
+ background:#fffdf8;border:1px solid #e1d8c9;border-radius:11px;
+ padding:19px;margin:19px 0;
+}
+.question-title{font:700 15px 'DM Sans',sans-serif;line-height:1.6}
+.question button{
+ display:block;width:100%;text-align:left;margin:9px 0;
+ padding:11px 14px;background:#edf0f3;color:#2c4058;
+ border:1px solid #d9e0e5;border-radius:7px;
+ font:14px 'DM Sans',sans-serif;transition:.2s;
+}
+.question button:hover:not(:disabled){background:#dce6ef}
+.question button:disabled{cursor:default;opacity:.85}
+.answer{
+ display:none;margin-top:12px;padding:13px;border-radius:8px;
+ background:#e7f1e7;color:#2e5036;font:14px 'DM Sans',sans-serif;
+}
+.answer.show{display:block}
+
+.toc{
+ position:fixed;z-index:50;top:0;left:-360px;width:330px;height:100vh;
+ background:#101c2e;padding:25px;overflow-y:auto;transition:left .35s;
+ box-shadow:15px 0 45px #0007;
+}
+.toc.open{left:0}
+.toc h2{font-family:'Playfair Display',serif;color:var(--gold)}
+.toc p{font-size:12px;color:#9eacbf}
+.toc button{
+ display:block;width:100%;text-align:left;margin:7px 0;
+ background:#1a2b42;border:1px solid #354961;
+}
+.toc button.selected{border-color:var(--gold);color:var(--gold)}
+.overlay{display:none;position:fixed;inset:0;z-index:49;background:#0009}
+.overlay.show{display:block}
+
+.bottom-info{
+ max-width:1150px;margin:0 auto 30px;padding:0 20px;
+ display:flex;justify-content:space-between;gap:10px;
+ color:#9eacbf;font:12px 'DM Sans',sans-serif;flex-wrap:wrap;
+}
+.toast{
+ position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);
+ background:#263d5a;color:white;padding:12px 20px;
+ border:1px solid #d9b574;border-radius:30px;
+ opacity:0;pointer-events:none;transition:.3s;z-index:100;
+ font:13px 'DM Sans',sans-serif;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.reader-dark .page{background:#202b39;color:#e9edf1}
+.reader-dark .page h1,.reader-dark .page h2,.reader-dark .page h3{color:#d6dfec}
+.reader-dark .formula,.reader-dark .callout,.reader-dark .diagram,
+.reader-dark .example,.reader-dark .question{background:#2b394a;color:#edf1f6;border-color:#48566a}
+.reader-dark th{background:#34465b;color:white}
+.reader-dark td{border-color:#526174}
+.reader-dark .question button{background:#3a4b60;color:white;border-color:#52647b}
+.reader-dark .answer{background:#294637;color:#e4f4e7}
+
+.turn-next{animation:flipNext .7s ease}
+.turn-prev{animation:flipPrev .7s ease}
+@keyframes flipNext{
+ 0%{transform:rotateY(0);filter:brightness(1)}
+ 40%{transform:rotateY(-13deg);filter:brightness(.8)}
+ 100%{transform:rotateY(0);filter:brightness(1)}
+}
+@keyframes flipPrev{
+ 0%{transform:rotateY(0);filter:brightness(1)}
+ 40%{transform:rotateY(13deg);filter:brightness(.8)}
+ 100%{transform:rotateY(0);filter:brightness(1)}
+}
+
+@media(max-width:760px){
+ .topbar{height:65px;padding:0 13px}
+ .brand-name{font-size:14px}
+ .top-actions .desktop-only{display:none}
+ .reading-toolbar{top:65px;padding:9px 5px;gap:5px}
+ .reading-toolbar .btn{padding:8px 10px;font-size:12px}
+ .book{display:block;min-height:75vh}
+ .book:after{display:none}
+ .page{display:none;min-height:75vh;height:auto;padding:35px 25px 65px;border-radius:10px!important;font-size:17px}
+ .page.active{display:block}
+ .page h1{font-size:30px}
+ .page h2{font-size:24px}
+ .cover{min-height:67vh}
+ .hero-strip{margin-top:15px;font-size:10px}
+ .book-stage{padding:10px 9px 25px}
+ .bottom-info{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+
+<body>
+<header class="topbar">
+ <div class="brand">
+  <div class="brand-icon">✦</div>
+  <div class="brand-name">GATE MASTERY<small>THE DIGITAL LEARNING LIBRARY</small></div>
+ </div>
+ <div class="top-actions">
+  <button class="btn desktop-only" onclick="showBookmarks()">☆ Saved pages</button>
+  <button class="btn" onclick="toggleTOC()">☰ Contents</button>
+ </div>
+</header>
+
+<div class="progress-area"><div class="progress-bar" id="progress"></div></div>
+
+<div class="hero-strip">
+ <span><strong>Computer Science</strong> / Discrete Mathematics</span>
+ <span>Volume 01 · Lesson 03</span>
+</div>
+
+<nav class="reading-toolbar">
+ <button class="btn icon" title="Decrease font" onclick="changeFont(-1)">A−</button>
+ <button class="btn icon" title="Increase font" onclick="changeFont(1)">A+</button>
+ <button class="btn icon" title="Toggle reading mode" onclick="toggleTheme()">◐</button>
+ <button class="btn icon" title="Bookmark this page" onclick="bookmark()">☆</button>
+ <button class="btn" onclick="previous()">← Previous</button>
+ <span class="page-count"><input id="pageInput" type="number" min="1" value="1"> / <span id="total"></span></span>
+ <button class="btn gold" onclick="go()">Go</button>
+ <button class="btn gold" onclick="next()">Next →</button>
+</nav>
+
+<main class="book-stage">
+ <div class="book" id="book"></div>
+</main>
+
+<div class="bottom-info">
+ <span>Use ← → arrow keys to turn pages</span>
+ <span>Swipe left or right on mobile</span>
+ <span>Your reading progress is saved automatically</span>
+</div>
+
+<aside class="toc" id="toc">
+ <h2>Book Contents</h2>
+ <p>Graph Theory – Lesson 03</p>
+ <div id="tocList"></div>
+ <button class="btn" onclick="toggleTOC()" style="margin-top:20px">Close contents ×</button>
+</aside>
+
+<div class="overlay" id="overlay" onclick="toggleTOC()"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const pages=[
+
+{
+cover:true,
+title:"GRAPH THEORY",
+subtitle:"LESSON 03",
+description:"Degree Sequences · Havel–Hakimi · Complete Graphs",
+tag:"DISCRETE MATHEMATICS"
+},
+
+{
+title:"Lesson Roadmap",
+body:`
+<div class="section-label">Lesson 03 · Overview</div>
+<h1>Degree Sequences & Graphical Sequences</h1>
+<p>In this lesson, we learn how to determine whether a given degree sequence can form a simple graph. We also study the Havel–Hakimi algorithm, complete graphs and important degree bounds.</p>
+<h2>What You Will Learn</h2>
+<ol class="steps">
+<li>Degree sequence and graphical sequence</li>
+<li>Finding number of edges</li>
+<li>Quick elimination rules</li>
+<li>Havel–Hakimi algorithm</li>
+<li>Worked examples A–F</li>
+<li>Types of graphs</li>
+<li>Complete graph Kₙ</li>
+<li>Degree bounds inequality</li>
+<li>GATE practice questions</li>
+</ol>
+<div class="callout"><b>Learning objective:</b> Identify graphical sequences efficiently and apply Havel–Hakimi correctly.</div>`
+},
+
+{
+title:"Degree Sequence",
+body:`
+<div class="section-label">01 · Fundamental concept</div>
+<h1>Degree Sequence</h1>
+<p>A degree sequence is a list of the degrees of all vertices in a graph, arranged either in non-increasing (descending) or non-decreasing (ascending) order.</p>
+<div class="example">
+<div class="example-title">Examples</div>
+<div class="formula">{3, 3, 3, 2, 2, 1}</div>
+<div class="formula">{1, 2, 2, 3, 3, 3}</div>
+<p>Both represent the same degree information in different orders.</p>
+</div>
+<h2>Finding the number of edges</h2>
+<p>Use the Handshaking Lemma:</p>
+<div class="formula">∑ d(vᵢ) = 2e</div>
+<div class="example">
+<div class="example-title">Example</div>
+<p>Given degree sequence:</p>
+<div class="formula">{5, 2, 2, 2, 2, 1}</div>
+<p>Sum of degrees:</p>
+<div class="formula">5 + 2 + 2 + 2 + 2 + 1 = 14</div>
+<p>Therefore:</p>
+<div class="formula">2e = 14 ⇒ e = 7</div>
+</div>
+<div class="callout"><b>Important:</b> The sum of all degrees must be twice the number of edges.</div>`
+},
+
+{
+title:"Graphical Sequence",
+body:`
+<div class="section-label">02 · Important definition</div>
+<h1>Graphical Sequence</h1>
+<p>A degree sequence is called <b>graphical</b> if there exists at least one simple graph that has exactly those vertex degrees.</p>
+<p>A simple graph contains:</p>
+<ul>
+<li>No self-loops.</li>
+<li>No parallel edges.</li>
+</ul>
+<h2>Examples</h2>
+<div class="example">
+<div class="example-title">Graphical</div>
+<div class="formula">{5, 2, 2, 2, 2, 1}</div>
+<p>This sequence is graphical. A simple graph can be constructed with these degrees.</p>
+</div>
+<div class="example">
+<div class="example-title">Not graphical</div>
+<div class="formula">{3, 3, 3, 1}</div>
+<p>The sum of degrees is 10, corresponding to 5 edges. However, the sequence cannot be realized as a simple graph.</p>
+</div>
+<div class="callout"><b>Remember:</b> Every graphical sequence must satisfy necessary degree conditions. Passing quick checks does not always prove that a sequence is graphical.</div>`
+},
+
+{
+title:"Quick Elimination Rules",
+body:`
+<div class="section-label">03 · GATE shortcuts</div>
+<h1>Quick Elimination Rules</h1>
+<p>Before applying Havel–Hakimi, eliminate impossible sequences using these necessary conditions.</p>
+<h2>Rule 1: Even sum of degrees</h2>
+<p>The sum of all degrees must be even. Equivalently, the number of odd-degree vertices must be even.</p>
+<div class="formula">∑ d(vᵢ) = Even</div>
+<div class="example">
+<div class="example-title">Example</div>
+<div class="formula">{5, 4, 3, 2, 1}</div>
+<p>Odd degrees are 5, 3 and 1. There are three odd-degree vertices.</p>
+<p><b>Result: Not graphical.</b></p>
+</div>
+<h2>Rule 2: Maximum degree bound</h2>
+<p>For n vertices, every degree must satisfy:</p>
+<div class="formula">dᵢ ≤ n − 1</div>
+<h2>Rule 3: Two maximum-degree vertices</h2>
+<p>If two vertices have degree n − 1, both are connected to every other vertex. Every remaining vertex is therefore connected to both of them.</p>
+<div class="formula">Every remaining degree ≥ 2</div>
+<div class="example">
+<div class="example-title">Example</div>
+<div class="formula">{4, 4, 3, 2, 1}</div>
+<p>Here n = 5. Two vertices have degree 4, so all other vertices must have degree at least 2.</p>
+<p>The degree 1 is impossible.</p>
+<p><b>Result: Not graphical.</b></p>
+</div>
+<div class="callout"><b>Exam tip:</b> Use quick elimination first, then Havel–Hakimi for the remaining sequences.</div>`
+},
+
+{
+title:"Havel–Hakimi Algorithm",
+body:`
+<div class="section-label">04 · Core algorithm</div>
+<h1>Havel–Hakimi Algorithm</h1>
+<p>The Havel–Hakimi algorithm tests whether a non-increasing sequence of non-negative integers is graphical.</p>
+<h2>Four steps</h2>
+<ol class="steps">
+<li><b>Cut:</b> Remove the largest degree d₁ from the front.</li>
+<li><b>Count and subtract:</b> Subtract 1 from each of the next d₁ elements.</li>
+<li><b>Reorder:</b> Sort the remaining sequence in descending order.</li>
+<li><b>Repeat:</b> Continue until all entries are zero or an impossible condition occurs.</li>
+</ol>
+<h2>Failure conditions</h2>
+<ul>
+<li>Fewer than d₁ elements remain after removing the first element.</li>
+<li>A degree becomes negative.</li>
+<li>The sequence violates the necessary conditions.</li>
+</ul>
+<h2>Stopping conditions</h2>
+<div class="formula">All zeros → Graphical</div>
+<div class="formula">Impossible reduction → Not graphical</div>
+<div class="callout"><b>Important:</b> After every subtraction, reorder the sequence in descending order before continuing.</div>`
+},
+
+{
+title:"Havel–Hakimi Worked Example A",
+body:`
+<div class="section-label">05 · Worked example A</div>
+<h1>Sequence A</h1>
+<div class="example">
+<div class="example-title">Given sequence</div>
+<div class="formula">{6, 6, 6, 3, 3, 3, 2, 2}</div>
+<p>There are n = 8 vertices. The maximum allowed degree is 7.</p>
+</div>
+<h2>Step 1: Initial check</h2>
+<p>Sum of degrees:</p>
+<div class="formula">6 + 6 + 6 + 3 + 3 + 3 + 2 + 2 = 31</div>
+<p>The sum is odd.</p>
+<div class="callout"><b>Result: Not graphical.</b> The sequence fails the Handshaking Lemma immediately.</div>
+<h2>Important learning</h2>
+<p>Do not start Havel–Hakimi before checking the degree sum. An odd total is enough to reject a sequence.</p>`
+},
+
+{
+title:"Havel–Hakimi Worked Example B",
+body:`
+<div class="section-label">06 · Worked example B</div>
+<h1>Sequence B</h1>
+<div class="example">
+<div class="example-title">Given sequence</div>
+<div class="formula">{7, 6, 6, 4, 4, 3, 2, 2}</div>
+<p>n = 8</p>
+</div>
+<h2>Step 1: Initial check</h2>
+<p>The degree sum is:</p>
+<div class="formula">7 + 6 + 6 + 4 + 4 + 3 + 2 + 2 = 34</div>
+<p>The sum is even, and the maximum degree 7 is allowed.</p>
+<h2>Step 2: Havel–Hakimi reduction</h2>
+<div class="formula">{7,6,6,4,4,3,2,2}</div>
+<p>Remove 7 and subtract 1 from the next seven entries:</p>
+<div class="formula">{5,5,3,3,2,1,1}</div>
+<h2>Step 3: Continue</h2>
+<div class="formula">{5,5,3,3,2,1,1}</div>
+<p>Remove 5 and subtract 1 from the next five:</p>
+<div class="formula">{4,2,2,1,0,1}</div>
+<p>Sort:</p>
+<div class="formula">{4,2,2,1,1,0}</div>
+<p>Remove 4 and subtract 1 from the next four:</p>
+<div class="formula">{1,1,0,0,0}</div>
+<p>Sort:</p>
+<div class="formula">{1,1,0,0,0}</div>
+<p>Remove 1 and subtract 1 from the next entry:</p>
+<div class="formula">{0,0,0,0}</div>
+<div class="callout"><b>Result: Graphical.</b> The sequence reduces to all zeros.</div>`
+},
+
+{
+title:"Havel–Hakimi Worked Example C",
+body:`
+<div class="section-label">07 · Worked example C</div>
+<h1>Sequence C</h1>
+<div class="example">
+<div class="example-title">Given sequence</div>
+<div class="formula">{8, 7, 7, 6, 4, 2, 1, 1}</div>
+<p>n = 8</p>
+</div>
+<h2>Maximum degree test</h2>
+<p>For a simple graph with 8 vertices:</p>
+<div class="formula">Maximum degree = 8 − 1 = 7</div>
+<p>But the sequence contains a degree of 8.</p>
+<div class="formula">8 > 7</div>
+<div class="callout"><b>Result: Not graphical.</b> The sequence violates the maximum degree condition.</div>
+<p>There is no need to apply Havel–Hakimi.</p>`
+},
+
+{
+title:"Havel–Hakimi Worked Example D",
+body:`
+<div class="section-label">08 · Worked example D</div>
+<h1>Sequence D</h1>
+<div class="example">
+<div class="example-title">Given sequence</div>
+<div class="formula">{7,4,3,3,2,2,2,1,1,1}</div>
+<p>n = 10</p>
+</div>
+<h2>Step 1: Initial check</h2>
+<div class="formula">Sum = 26 (Even)</div>
+<p>Maximum degree 7 is less than 9, so continue.</p>
+<h2>Step 2: First reduction</h2>
+<div class="formula">{7,4,3,3,2,2,2,1,1,1}</div>
+<p>Remove 7 and reduce the next seven entries:</p>
+<div class="formula">{3,2,2,1,1,1,0,1,1}</div>
+<p>Sort:</p>
+<div class="formula">{3,2,2,1,1,1,1,1,0}</div>
+<h2>Step 3: Second reduction</h2>
+<p>Remove 3 and reduce the next three entries:</p>
+<div class="formula">{1,1,0,1,1,1,1,0}</div>
+<p>Sort:</p>
+<div class="formula">{1,1,1,1,1,0,0,0}</div>
+<h2>Step 4: Third reduction</h2>
+<p>Remove 1 and reduce the next entry:</p>
+<div class="formula">{0,1,1,1,0,0,0}</div>
+<p>Sort:</p>
+<div class="formula">{1,1,1,0,0,0,0}</div>
+<h2>Step 5: Continue</h2>
+<p>Remove 1 and reduce the next entry:</p>
+<div class="formula">{0,1,0,0,0,0}</div>
+<p>Sort and repeat. The remaining sequence eventually becomes all zeros.</p>
+<div class="callout"><b>Result: Graphical.</b></div>`
+},
+
+{
+title:"Havel–Hakimi Worked Example E",
+body:`
+<div class="section-label">09 · Worked example E</div>
+<h1>Sequence E</h1>
+<div class="example">
+<div class="example-title">Given sequence</div>
+<div class="formula">{6,6,6,4,3,3,0}</div>
+<p>n = 7</p>
+</div>
+<h2>Step 1: Maximum degree test</h2>
+<p>For a simple graph with 7 vertices:</p>
+<div class="formula">Maximum degree = 7 − 1 = 6</div>
+<p>The maximum degree is valid.</p>
+<h2>Step 2: Even-sum test</h2>
+<div class="formula">6 + 6 + 6 + 4 + 3 + 3 + 0 = 28</div>
+<p>The sum is even. So the sequence passes the first two tests.</p>
+<h2>Step 3: Apply Havel–Hakimi</h2>
+<div class="formula">{6,6,6,4,3,3,0}</div>
+<p>Remove 6 and reduce the next six entries:</p>
+<div class="formula">{5,5,3,2,2,-1}</div>
+<p>A negative degree appears.</p>
+<div class="callout"><b>Result: Not graphical.</b> The sequence cannot represent a simple graph.</div>
+<div class="callout"><b>Correction:</b> An isolated vertex of degree zero does not change the graphical status of the other vertices. The failure comes from the reduction, not merely from ignoring the isolated vertex.</div>`
+},
+
+{
+title:"Havel–Hakimi Worked Example F",
+body:`
+<div class="section-label">10 · Worked example F</div>
+<h1>Sequence F</h1>
+<div class="example">
+<div class="example-title">Given sequence</div>
+<div class="formula">{6,5,5,4,3,3,2,2,2}</div>
+<p>n = 9</p>
+</div>
+<h2>Step 1: Initial check</h2>
+<div class="formula">Sum = 32 (Even)</div>
+<p>Maximum degree 6 is within the allowed limit of 8.</p>
+<h2>Step 2: First reduction</h2>
+<p>Remove 6 and reduce the next six entries:</p>
+<div class="formula">{4,4,3,2,2,1,2,2}</div>
+<p>Sort:</p>
+<div class="formula">{4,4,3,2,2,2,2,1}</div>
+<h2>Step 3: Second reduction</h2>
+<p>Remove 4 and reduce the next four entries:</p>
+<div class="formula">{3,2,1,1,2,2,1}</div>
+<p>Sort:</p>
+<div class="formula">{3,2,2,2,1,1,1}</div>
+<h2>Step 4: Third reduction</h2>
+<p>Remove 3 and reduce the next three entries:</p>
+<div class="formula">{1,1,1,1,1,1}</div>
+<h2>Step 5: Continue</h2>
+<div class="formula">{1,1,1,1,1,1}</div>
+<p>Remove 1 and reduce the next entry:</p>
+<div class="formula">{1,1,1,1,0}</div>
+<p>Continue:</p>
+<div class="formula">{1,1,0,0}</div>
+<div class="formula">{0,0,0}</div>
+<div class="callout"><b>Result: Graphical.</b> The sequence reduces to all zeros.</div>`
+},
+
+{
+title:"Types of Graphs",
+body:`
+<div class="section-label">11 · Graph classification</div>
+<h1>Types of Graphs</h1>
+<p>These graph types are important for GATE Computer Science. Learn their definitions and properties.</p>
+<div class="example">
+<div class="example-title">Important graph families</div>
+<ul>
+<li>Complete Graph</li>
+<li>Regular Graph</li>
+<li>Cycle Graph</li>
+<li>Wheel Graph</li>
+<li>Bipartite Graph</li>
+<li>Star Graph</li>
+<li>Complement Graph</li>
+<li>Self-Complement Graph</li>
+<li>Isomorphic Graphs</li>
+<li>Petersen Graph</li>
+<li>Hypercube (Qₙ)</li>
+</ul>
+</div>
+<h2>Study strategy</h2>
+<p>For each graph type, understand:</p>
+<ol class="steps">
+<li>Its definition.</li>
+<li>Its vertex and edge structure.</li>
+<li>Its degree properties.</li>
+<li>Its standard notation.</li>
+<li>Important special cases.</li>
+</ol>
+<div class="callout"><b>In this lesson:</b> We focus on the complete graph and degree bounds.</div>`
+},
+
+{
+title:"Complete Graph Kₙ",
+body:`
+<div class="section-label">12 · Complete graph</div>
+<h1>Complete Graph (Kₙ)</h1>
+<p>A complete graph is a simple graph in which every pair of distinct vertices is connected by exactly one edge.</p>
+<div class="formula">Complete Graph = Kₙ</div>
+<h2>Special case: K₁</h2>
+<p>K₁ has one vertex and zero edges. It is called a trivial graph.</p>
+<div class="formula">K₁: n = 1, e = 0</div>
+<h2>Degree of each vertex</h2>
+<p>Every vertex is connected to all the remaining n − 1 vertices.</p>
+<div class="formula">d(v) = n − 1</div>
+<h2>Total number of edges</h2>
+<div class="formula">e = n(n − 1)/2</div>
+<h2>Minimum, average and maximum degree</h2>
+<div class="formula">δ(G) = 2e/n = Δ(G) = n − 1</div>
+<div class="diagram">
+<svg viewBox="0 0 320 220" role="img" aria-label="Complete graph K4">
+<g stroke="#385779" stroke-width="4">
+<path d="M75 45 L245 45 L245 175 L75 175 Z"/>
+<path d="M75 45 L245 175 M245 45 L75 175"/>
+</g>
+<g fill="#d6ad63">
+<circle cx="75" cy="45" r="17"/><circle cx="245" cy="45" r="17"/>
+<circle cx="245" cy="175" r="17"/><circle cx="75" cy="175" r="17"/>
+</g>
+<g fill="#17263c" text-anchor="middle" font-weight="bold">
+<text x="75" y="50">A</text><text x="245" y="50">B</text>
+<text x="245" y="180">C</text><text x="75" y="180">D</text>
+</g>
+</svg>
+<div class="diagram-caption">K₄: Every vertex has degree 3 and there are 6 edges.</div>
+</div>
+<div class="callout"><b>GATE shortcut:</b> In Kₙ, every vertex has degree n − 1 and total edges are n(n − 1)/2.</div>`
+},
+
+{
+title:"Degree Bounds Inequality",
+body:`
+<div class="section-label">13 · Key GATE formula</div>
+<h1>Degree Bounds Inequality</h1>
+<p>For any simple graph G with n vertices and e edges, define:</p>
+<ul>
+<li>δ(G): Minimum degree.</li>
+<li>Δ(G): Maximum degree.</li>
+<li>Average degree: Sum of degrees divided by n.</li>
+</ul>
+<div class="formula">Average degree = ∑d(vᵢ)/n = 2e/n</div>
+<h2>Important inequality</h2>
+<div class="formula">δ(G) ≤ 2e/n ≤ Δ(G) ≤ n − 1</div>
+<h2>Why is it true?</h2>
+<p>The minimum degree cannot exceed the average degree, and the average degree cannot exceed the maximum degree.</p>
+<p>In a simple graph, the maximum degree cannot exceed n − 1.</p>
+<h2>Regular graph</h2>
+<p>A graph is regular if every vertex has exactly the same degree.</p>
+<div class="formula">δ(G) = 2e/n = Δ(G)</div>
+<h2>Non-regular graph</h2>
+<p>If a graph is not regular, its minimum and maximum degrees differ. Therefore:</p>
+<div class="formula">δ(G) &lt; 2e/n &lt; Δ(G)</div>
+<div class="callout"><b>Important:</b> The strict inequality holds for non-regular graphs. Equality throughout the degree-average bounds holds for regular graphs.</div>`
+},
+
+{
+title:"Degree Bounds Example",
+body:`
+<div class="section-label">14 · Solved example</div>
+<h1>Check Regularity</h1>
+<div class="example">
+<div class="example-title">Example 1 – Cycle C₄</div>
+<p>A cycle graph C₄ has four vertices and four edges.</p>
+<div class="formula">n = 4, e = 4</div>
+<p>Every vertex has degree 2.</p>
+<div class="formula">δ(G) = 2</div>
+<div class="formula">Average degree = 2e/n = 8/4 = 2</div>
+<div class="formula">Δ(G) = 2</div>
+<p>Therefore:</p>
+<div class="formula">2 = 2 = 2</div>
+<div class="callout"><b>Result:</b> C₄ is a 2-regular graph.</div>
+</div>
+<div class="example">
+<div class="example-title">Example 2 – Non-regular graph</div>
+<p>Suppose a graph has vertex degrees:</p>
+<div class="formula">{1, 2, 2, 3}</div>
+<p>Sum of degrees = 8, n = 4.</p>
+<div class="formula">Average degree = 8/4 = 2</div>
+<div class="formula">δ(G) = 1, Δ(G) = 3</div>
+<div class="formula">1 &lt; 2 &lt; 3</div>
+<div class="callout"><b>Result:</b> The graph is not regular.</div>
+</div>`
+},
+
+{
+title:"GATE Practice – Test Yourself",
+body:`
+<div class="section-label">15 · Practice set 03</div>
+<h1>Test Your Understanding</h1>
+<p>Attempt the questions before revealing the answers.</p>
+
+<div class="question">
+<div class="question-title">Q1. Which condition is necessary for a sequence to be graphical?</div>
+<button onclick="answer(this,true)">A. Sum of degrees must be even</button>
+<button onclick="answer(this,false)">B. Every degree must be even</button>
+<button onclick="answer(this,false)">C. Every degree must be equal</button>
+<button onclick="answer(this,false)">D. Number of vertices must be even</button>
+<div class="answer"><b>Correct: A.</b><br>The Handshaking Lemma requires the sum of degrees to be even.</div>
+</div>
+
+<div class="question">
+<div class="question-title">Q2. What is the maximum degree in a simple graph with 9 vertices?</div>
+<button onclick="answer(this,false)">A. 7</button>
+<button onclick="answer(this,true)">B. 8</button>
+<button onclick="answer(this,false)">C. 9</button>
+<button onclick="answer(this,false)">D. 10</button>
+<div class="answer"><b>Correct: B — 8.</b><br>Maximum degree = n − 1 = 8.</div>
+</div>
+
+<div class="question">
+<div class="question-title">Q3. Which sequence is not graphical?</div>
+<button onclick="answer(this,false)">A. {2,2,2,2}</button>
+<button onclick="answer(this,false)">B. {3,3,2,2,2}</button>
+<button onclick="answer(this,true)">C. {3,3,3,1}</button>
+<button onclick="answer(this,false)">D. {1,1,1,1}</button>
+<div class="answer"><b>Correct: C.</b><br>For {3,3,3,1}, the three degree-3 vertices force the fourth vertex to have degree 3, not 1.</div>
+</div>
+
+<div class="question">
+<div class="question-title">Q4. The number of edges in K₆ is:</div>
+<button onclick="answer(this,false)">A. 12</button>
+<button onclick="answer(this,true)">B. 15</button>
+<button onclick="answer(this,false)">C. 18</button>
+<button onclick="answer(this,false)">D. 20</button>
+<div class="answer"><b>Correct: B — 15.</b><br>6 × 5 / 2 = 15.</div>
+</div>
+
+<div class="question">
+<div class="question-title">Q5. A graph with degree sequence {2,2,2,2} is:</div>
+<button onclick="answer(this,false)">A. Not graphical</button>
+<button onclick="answer(this,true)">B. Graphical and regular</button>
+<button onclick="answer(this,false)">C. Graphical but not regular</button>
+<button onclick="answer(this,false)">D. Always complete</button>
+<div class="answer"><b>Correct: B.</b><br>A cycle C₄ realizes this sequence, and every vertex has degree 2.</div>
+</div>
+
+<div class="question">
+<div class="question-title">Q6. For a simple graph with n vertices and e edges, the average degree is:</div>
+<button onclick="answer(this,false)">A. e/n</button>
+<button onclick="answer(this,true)">B. 2e/n</button>
+<button onclick="answer(this,false)">C. n/e</button>
+<button onclick="answer(this,false)">D. 2n/e</button>
+<div class="answer"><b>Correct: B.</b><br>By the Handshaking Lemma, the average degree is 2e/n.</div>
+</div>
+
+<div class="callout" id="score">Your score: 0 / 0 attempted</div>
+<button class="btn gold" onclick="resetQuiz()">↻ Reset Practice</button>`
+},
+
+{
+title:"Lesson 03 – Quick Revision",
+body:`
+<div class="section-label">16 · Revision sheet</div>
+<h1>Remember These Points</h1>
+
+<table>
+<tr><th>Concept</th><th>Important result</th></tr>
+<tr><td>Degree sequence</td><td>List of vertex degrees</td></tr>
+<tr><td>Graphical sequence</td><td>Can form a simple graph</td></tr>
+<tr><td>Degree sum</td><td>Must be even</td></tr>
+<tr><td>Maximum degree</td><td>n − 1</td></tr>
+<tr><td>Havel–Hakimi</td><td>Remove largest, subtract, sort, repeat</td></tr>
+<tr><td>Complete graph</td><td>Kₙ</td></tr>
+<tr><td>Degree in Kₙ</td><td>n − 1</td></tr>
+<tr><td>Edges in Kₙ</td><td>n(n − 1)/2</td></tr>
+<tr><td>Average degree</td><td>2e/n</td></tr>
+<tr><td>Regular graph</td><td>δ = average = Δ</td></tr>
+</table>
+
+<h2>Essential formulas</h2>
+<div class="formula">∑d(vᵢ) = 2e</div>
+<div class="formula">dᵢ ≤ n − 1</div>
+<div class="formula">e(Kₙ) = n(n − 1)/2</div>
+<div class="formula">δ(G) ≤ 2e/n ≤ Δ(G) ≤ n − 1</div>
+
+<h2>Havel–Hakimi checklist</h2>
+<ol class="steps">
+<li>Check even degree sum.</li>
+<li>Check maximum degree.</li>
+<li>Remove the largest degree.</li>
+<li>Subtract 1 from the next required entries.</li>
+<li>Sort again and repeat.</li>
+<li>All zeros means graphical.</li>
+</ol>
+
+<div class="callout"><b>Lesson 03 completed!</b> Practise the Havel–Hakimi reductions until you can perform them without mistakes.</div>
+
+<h2 style="text-align:center;margin-top:45px">MASTER THE CONCEPT</h2>
+<p style="text-align:center">Understand the concept. Master the logic. Solve the problem.</p>`
+}
+
+];
+
+let current=0,fontSize=17,score=0,answered=0,touchX=0;
+const book=document.getElementById("book");
+const body=document.body;
+
+function render(){
+ book.innerHTML="";
+ const mobile=innerWidth<=760;
+ const indices=mobile?[current]:[current,current+1];
+
+ indices.forEach((i,j)=>{
+  if(i>=pages.length)return;
+
+  const data=pages[i];
+  const el=document.createElement("article");
+
+  el.className="page "+(mobile?"active":j===0?"left":"right");
+  el.style.fontSize=fontSize+"px";
+
+  if(data.cover){
+   el.innerHTML=`
+    <div class="cover">
+     <div class="cover-emblem">✦</div>
+     <div class="cover-kicker">${data.tag}</div>
+     <h1>${data.title}</h1>
+     <h2>${data.subtitle}</h2>
+     <p>${data.description}</p>
+     <div class="cover-bottom">GATE COMPUTER SCIENCE · VOLUME 01</div>
+    </div>
+    <div class="page-number">${i+1}</div>`;
+  }else{
+   el.innerHTML=data.body+`<div class="page-number">${i+1}</div>`;
+  }
+
+  book.appendChild(el);
+ });
+
+ document.getElementById("pageInput").value=current+1;
+ document.getElementById("total").textContent=pages.length;
+ document.getElementById("progress").style.width=
+ ((current+1)/pages.length*100)+"%";
+
+ localStorage.setItem("gm-graph-lesson3-page",current);
+
+ document.querySelectorAll("#tocList button").forEach(b=>{
+  b.classList.toggle("selected",Number(b.dataset.page)===current);
+ });
+}
+
+function turn(direction){
+ current=Math.max(0,Math.min(pages.length-1,current+direction));
+ book.classList.remove("turn-next","turn-prev");
+ void book.offsetWidth;
+ book.classList.add(direction>0?"turn-next":"turn-prev");
+ render();
+ setTimeout(()=>book.classList.remove("turn-next","turn-prev"),720);
+}
+
+function next(){
+ if(current<pages.length-1)turn(1);
+}
+function previous(){
+ if(current>0)turn(-1);
+}
+function go(){
+ const n=Number(document.getElementById("pageInput").value);
+ if(Number.isInteger(n)&&n>=1&&n<=pages.length){
+  current=n-1;
+  render();
+ }
+}
+function changeFont(n){
+ fontSize=Math.max(14,Math.min(25,fontSize+n));
+ render();
+}
+function toggleTheme(){
+ body.classList.toggle("reader-dark");
+ showToast(body.classList.contains("reader-dark")?
+ "Night reading mode enabled":"Day reading mode enabled");
+}
+function toggleTOC(){
+ document.getElementById("toc").classList.toggle("open");
+ document.getElementById("overlay").classList.toggle("show");
+}
+function buildTOC(){
+ pages.forEach((p,i)=>{
+  const b=document.createElement("button");
+  b.textContent=(i+1).toString().padStart(2,"0")+" · "+(p.title||"Cover");
+  b.dataset.page=i;
+  b.onclick=()=>{
+   current=i;
+   render();
+   toggleTOC();
+  };
+  document.getElementById("tocList").appendChild(b);
+ });
+}
+function bookmark(){
+ let list=JSON.parse(localStorage.getItem("gm-graph-lesson3-bookmarks")||"[]");
+ if(list.includes(current))list=list.filter(x=>x!==current);
+ else list.push(current);
+ localStorage.setItem("gm-graph-lesson3-bookmarks",JSON.stringify(list));
+ showToast(list.includes(current)?"Page saved to bookmarks":"Bookmark removed");
+}
+function showBookmarks(){
+ const list=JSON.parse(localStorage.getItem("gm-graph-lesson3-bookmarks")||"[]");
+ if(!list.length){
+  showToast("No saved pages yet");
+  return;
+ }
+ const choice=prompt("Saved pages: "+list.map(x=>x+1).join(", ")+". Enter page number to open:");
+ if(choice!==null&&Number.isInteger(Number(choice))&&Number(choice)>=1&&Number(choice)<=pages.length){
+  current=Number(choice)-1;
+  render();
+ }
+}
+function answer(btn,correct){
+ const q=btn.closest(".question");
+ if(q.dataset.done)return;
+ q.dataset.done="1";
+ answered++;
+
+ if(correct){
+  score++;
+  btn.style.background="#cce6cf";
+  btn.style.borderColor="#72a67b";
+ }else{
+  btn.style.background="#f1d4d0";
+  btn.style.borderColor="#d69b91";
+ }
+
+ q.querySelectorAll("button").forEach(b=>b.disabled=true);
+ q.querySelector(".answer").classList.add("show");
+
+ const scoreBox=document.getElementById("score");
+ if(scoreBox)scoreBox.textContent="Your score: "+score+" / "+answered+" attempted";
+}
+function resetQuiz(){
+ score=0;
+ answered=0;
+ render();
+ showToast("Practice quiz reset");
+}
+function showToast(msg){
+ const t=document.getElementById("toast");
+ t.textContent=msg;
+ t.classList.add("show");
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>t.classList.remove("show"),2200);
+}
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="ArrowRight")next();
+ if(e.key==="ArrowLeft")previous();
+ if(e.key==="Escape"&&document.getElementById("toc").classList.contains("open"))toggleTOC();
+});
+
+book.addEventListener("touchstart",e=>{
+ touchX=e.changedTouches[0].screenX;
+},{passive:true});
+
+book.addEventListener("touchend",e=>{
+ const dx=e.changedTouches[0].screenX-touchX;
+ if(dx<-60)next();
+ if(dx>60)previous();
+},{passive:true});
+
+window.addEventListener("resize",render);
+
+current=Math.min(
+ Math.max(0,Number(localStorage.getItem("gm-graph-lesson3-page")||0)),
+ pages.length-1
+);
+
+buildTOC();
+render();
+</script>
+</body>
+</html>
